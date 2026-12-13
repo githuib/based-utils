@@ -5,7 +5,7 @@ description = "Add your description here"
 authors = [
   { name = "Huib Piguillet", email = "huib@proton.me" }
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.12"
 readme = "README.md"
 license = "MIT"
 keywords = [
@@ -18,6 +18,7 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Programming Language :: Python :: 3 :: Only",
 ]
 dependencies = []
@@ -48,9 +49,6 @@ Github = "https://github.com/githuib/based-utils/"
 
 #[tool.uv.sources]
 #powerchord = { path = "../powerchord", editable = true }
-
-[project.scripts]
-colors = "based_utils.entry_points:print_colors"
 
 [build-system]
 requires = ["uv_build>=0.9.3,<0.10.0"]
@@ -105,6 +103,9 @@ ignore = [
   # flake8-commas (COM)
   # warning: The following rule may cause conflicts when used with the formatter: `COM812`
   "COM812", # https://docs.astral.sh/ruff/rules/missing-trailing-comma/	Trailing comma missing
+
+  # flake8-copyright
+  "CPY001", # missing-copyright-notice  Missing copyright notice at top of file 	pedantic
 
   # flake8-fixme (FIX)
   "FIX001", #	https://docs.astral.sh/ruff/rules/line-contains-fixme/ line-contains-fixme	Line contains FIXME, consider resolving the issue
