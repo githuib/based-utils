@@ -5,10 +5,7 @@ from enum import IntEnum
 from functools import cached_property
 from logging.handlers import QueueHandler, QueueListener
 from multiprocessing import Queue
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from collections.abc import Iterator
+lazy from collections.abc import Iterator
 
 
 class InvalidLogLevelError(ValueError):

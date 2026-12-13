@@ -4,14 +4,11 @@ from collections import UserString
 from functools import cache
 from itertools import zip_longest
 from os import get_terminal_size
-from typing import TYPE_CHECKING, Self, SupportsIndex
+from typing import Self, SupportsIndex
 from unicodedata import east_asian_width
+lazy from collections.abc import Callable, Iterable, Iterator, Sequence
 
 from based_utils.data import filled_empty, resample
-
-if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable, Iterator, Sequence
-
 
 type Lines = Iterable[str]
 

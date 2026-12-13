@@ -1,8 +1,5 @@
 from time import perf_counter_ns
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from collections.abc import Awaitable, Callable
+lazy from collections.abc import Awaitable, Callable
 
 
 def timed[T](func: Callable[[], T]) -> tuple[T, int]:

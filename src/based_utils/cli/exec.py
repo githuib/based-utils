@@ -1,9 +1,6 @@
 from functools import wraps
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from collections.abc import Callable
-    from logging import Logger
+lazy from collections.abc import Callable
+lazy from logging import Logger
 
 
 class FatalError(SystemExit):

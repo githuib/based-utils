@@ -5,8 +5,7 @@ description = "Add your description here"
 authors = [
   { name = "Huib Piguillet", email = "huib@proton.me" }
 ]
-requires-python = ">=3.12"
-readme = "README.md"
+requires-python = ">=3.15"
 license = "MIT"
 keywords = [
   "base utilities"
@@ -15,9 +14,6 @@ classifiers = [
   "Intended Audience :: Developers",
   "Topic :: Utilities",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.12",
-  "Programming Language :: Python :: 3.13",
-  "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: 3.15",
   "Programming Language :: Python :: 3 :: Only",
 ]
