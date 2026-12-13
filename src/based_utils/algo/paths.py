@@ -1,11 +1,15 @@
+from __future__ import annotations
+
 from abc import ABC, abstractmethod
 from collections import deque
 from collections.abc import Hashable
 from functools import cached_property, total_ordering
 from queue import PriorityQueue
-from typing import ClassVar, Self
-lazy from collections.abc import Iterator
-lazy from queue import Queue
+from typing import TYPE_CHECKING, ClassVar, Self
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
+    from queue import Queue
 
 
 class NoPathFoundError(Exception):

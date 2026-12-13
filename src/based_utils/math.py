@@ -1,7 +1,12 @@
+from __future__ import annotations
+
 import cmath
 import math
 from secrets import randbelow
-lazy from collections.abc import Iterator
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 
 def randf(exclusive_upper_bound: float = 1, precision: int = 8) -> float:

@@ -1,5 +1,10 @@
+from __future__ import annotations
+
 from time import perf_counter_ns
-lazy from collections.abc import Awaitable, Callable
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Awaitable, Callable
 
 
 def timed[T](func: Callable[[], T]) -> tuple[T, int]:

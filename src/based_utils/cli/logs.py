@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 import sys
 from contextlib import contextmanager
@@ -5,7 +7,10 @@ from enum import IntEnum
 from functools import cached_property
 from logging.handlers import QueueHandler, QueueListener
 from multiprocessing import Queue
-lazy from collections.abc import Iterator
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 
 class InvalidLogLevelError(ValueError):

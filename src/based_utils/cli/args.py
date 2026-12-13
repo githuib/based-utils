@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from abc import ABC, abstractmethod
 from argparse import ArgumentParser
-lazy from argparse import Namespace
-lazy from collections.abc import Callable, Iterator
-lazy from typing import ClassVar
+from typing import TYPE_CHECKING, ClassVar
 
 from .io import write_lines
+
+if TYPE_CHECKING:
+    from argparse import Namespace
+    from collections.abc import Callable, Iterator
 
 
 def check_integer(v: str, *, conditions: Callable[[int], bool] = None) -> int:

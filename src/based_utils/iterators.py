@@ -1,8 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Callable
 from itertools import chain, pairwise, repeat, takewhile, tee
-lazy from collections.abc import Iterable, Iterator, Sequence
+from typing import TYPE_CHECKING
 
 from more_itertools import before_and_after, split_when, transpose
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable, Iterator, Sequence
+
 
 type Predicate[T] = Callable[[T], bool]
 

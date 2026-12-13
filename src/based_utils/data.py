@@ -1,6 +1,10 @@
+from __future__ import annotations
+
 from collections import deque
-from typing import overload
-lazy from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
+from typing import TYPE_CHECKING, overload
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 
 
 def ignore[T](v: T) -> T:

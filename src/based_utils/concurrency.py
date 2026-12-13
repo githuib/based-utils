@@ -1,8 +1,12 @@
+from __future__ import annotations
+
 import asyncio
 from collections.abc import Coroutine
 from subprocess import PIPE
-from typing import Any
-lazy from collections.abc import AsyncIterator, Callable, Iterable
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from collections.abc import AsyncIterator, Callable, Iterable
 
 type Coro[T] = Coroutine[Any, Any, T]
 
