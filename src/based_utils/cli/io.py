@@ -1,5 +1,6 @@
 import re
 import sys
+from collections import UserString
 from functools import cache
 from itertools import zip_longest
 from os import get_terminal_size
@@ -9,7 +10,7 @@ from unicodedata import east_asian_width
 from based_utils.data import filled_empty, resample
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable, Iterator
+    from collections.abc import Callable, Iterable, Iterator, Sequence
 
 
 type Lines = Iterable[str]
@@ -86,51 +87,36 @@ def visual_string_width(s: str) -> int:
     return sum(2 if east_asian_width(c) == "W" else 1 for c in strip_ansi_style(s))
 
 
-class TerminalStr(str):
-    _raw_strings: list[str]
-    __slots__ = ("_raw_strings",)
-
-    def __new__(cls, *values: object) -> Self:
-        vs = [v if isinstance(v, str) else str(v) for v in values]
-        instance = super().__new__(cls, "".join(vs))
-        instance._raw_strings = vs
-        return instance
+class _TerminalStr(UserString):
+    def __init__(self, seq: object) -> None:
+        super().__init__(seq)
 
     def __len__(self) -> int:
-        return sum(visual_string_width(v) for v in self._raw_strings)
+        return visual_string_width(self.data)
 
     @property
     def _raw_len(self) -> int:
-        return sum(len(v) for v in self._raw_strings)
+        return len(self.data)
 
     @property
     def _len_diff(self) -> int:
         return len(self) - self._raw_len
 
-    def ljust(self, width: SupportsIndex, fillchar: str = " ") -> TerminalStr:
-        return TerminalStr(
-            *[v.ljust(int(width) - self._len_diff, fillchar) for v in self._raw_strings]
-        )
+    def ljust(self, width: SupportsIndex, fillchar: str = " ") -> Self:
+        return self.__class__(self.data.ljust(int(width) - self._len_diff, fillchar))
 
-    def rjust(self, width: SupportsIndex, fillchar: str = " ") -> TerminalStr:
-        return TerminalStr(
-            *[v.rjust(int(width) - self._len_diff, fillchar) for v in self._raw_strings]
-        )
+    def rjust(self, width: SupportsIndex, fillchar: str = " ") -> Self:
+        return self.__class__(self.data.rjust(int(width) - self._len_diff, fillchar))
 
-    def center(self, width: SupportsIndex, fillchar: str = " ") -> TerminalStr:
-        return TerminalStr(
-            *[
-                v.center(int(width) - self._len_diff, fillchar)
-                for v in self._raw_strings
-            ]
-        )
+    def center(self, width: SupportsIndex, fillchar: str = " ") -> Self:
+        return self.__class__(self.data.center(int(width) - self._len_diff, fillchar))
 
 
 class Table:
     def __init__(
         self,
         min_columns_widths: Iterable[int] = None,
-        column_splits: Iterable[int] = None,
+        column_splits: Sequence[int] = None,
         style_table: Callable[[str], str] = None,
     ) -> None:
         self._min_columns_widths = min_columns_widths or []
@@ -140,8 +126,8 @@ class Table:
     def __call__(self, *table_rows: Iterable[object]) -> Iterator[str]:
         first, *rest = [tr for tr in table_rows if tr]
         trs: list[Iterable[object]] = [[], first, [], *rest, []]
-        tr_strings: list[list[str]] = [[TerminalStr(v) for v in tr] for tr in trs]
-        rows: list[list[str]] = list(filled_empty(tr_strings, ""))
+        tr_strings = [[_TerminalStr(v) for v in tr] for tr in trs]
+        rows = list(filled_empty(tr_strings, _TerminalStr("")))
         for r, row in enumerate(rows):
             yield "".join(self._row(row, r, len(rows) - 1, self._column_widths(rows)))
 
@@ -150,14 +136,14 @@ class Table:
             return self._style_table_cb(table_element)
         return table_element
 
-    def _column_widths(self, rows: list[list[str]]) -> Iterator[int]:
+    def _column_widths(self, rows: Iterable[Iterable[_TerminalStr]]) -> Iterator[int]:
         max_cw = [max(len(s) for s in col) for col in zip(*rows, strict=True)]
         for cw, min_w in zip_longest(max_cw, self._min_columns_widths, fillvalue=0):
             yield max(cw, min_w)
 
     def _row(
         self,
-        row: list[str],
+        row: Sequence[_TerminalStr],
         current_row: int,
         last_row: int,
         column_widths: Iterable[int],
