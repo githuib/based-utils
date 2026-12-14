@@ -21,4 +21,6 @@ jobs:
   publish:
     name: Publish package to PyPI
     needs: build
+    permissions:
+      id-token: write
     uses: ./.github/workflows/on-wf-call__python-uv__publish.yml
