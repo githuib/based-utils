@@ -10,4 +10,4 @@ on:
 jobs:
   check:
     name: Run code checks
-    uses: ./.github/workflows/python-uv/check.yml
+    uses: ./.github/workflows/on-wf-call__python-uv__check.yml

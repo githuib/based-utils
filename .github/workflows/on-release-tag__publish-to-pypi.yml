@@ -11,14 +11,14 @@ on:
 jobs:
   check:
     name: Run code checks
-    uses: ./.github/workflows/python-uv/check.yml
+    uses: ./.github/workflows/on-wf-call__python-uv__check.yml
 
   build:
     name: Build project into distributable package
     needs: check
-    uses: ./.github/workflows/python-uv/build.yml
+    uses: ./.github/workflows/on-wf-call__python-uv__build.yml
 
   publish:
     name: Publish package to PyPI
     needs: build
-    uses: ./.github/workflows/python-uv/publish.yml
+    uses: ./.github/workflows/on-wf-call__python-uv__publish.yml
