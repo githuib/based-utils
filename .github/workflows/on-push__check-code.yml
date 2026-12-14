@@ -1,0 +1,13 @@
+name: Check code
+
+on:
+  push:
+    paths:
+      - "src/**"
+      - "pyproject.toml"
+      - "uv.lock"
+
+jobs:
+  check:
+    name: Run code checks
+    uses: ./.github/workflows/python-uv/check.yml

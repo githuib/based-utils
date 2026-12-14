@@ -4,7 +4,7 @@ from collections import deque
 from typing import TYPE_CHECKING, overload
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
+    from collections.abc import Callable, Iterable, Iterator, Mapping
 
 
 def ignore[T](v: T) -> T:
@@ -119,15 +119,15 @@ def resample(
     crop_size: IntVec2,
     *,
     origin: IntVec2 = (0, 0),
-    keep_x: Sequence[int] = None,
-    keep_y: Sequence[int] = None,
+    keep_x: Iterable[int] = None,
+    keep_y: Iterable[int] = None,
 ) -> Iterator[list[IntVec2]]:
     (w, h), (w_max, h_max) = size, crop_size
     c_size = min(w, w_max), min(h, h_max)
     xs, ys = [_resample(s, c, o) for s, c, o in zip(size, c_size, origin, strict=True)]
     for cs, keep in zip((xs, ys), (keep_x, keep_y), strict=True):
         first, *rest, last = cs
-        for k in reversed(keep or []):
+        for k in reversed(list(keep or [])):
             if k in (first, last):
                 continue
             _, idx = min((abs(c - k), i) for i, c in enumerate(rest, 1))

@@ -2,37 +2,23 @@ name: Publish package to PyPI
 
 on:
   push:
-    tags: ['v*.*.*']
+    tags:
+      # Publish on version tags, e.g. v0.1.0
+      - "v[0-9]+.[0-9]+.[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+rc[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+[ab][0-9]+"
 
 jobs:
+  check:
+    name: Run code checks
+    uses: ./.github/workflows/python-uv/check.yml
+
   build:
     name: Build project into distributable package
-    uses: ./.github/workflows/py__build-uv-project.yml
+    needs: check
+    uses: ./.github/workflows/python-uv/build.yml
 
   publish:
     name: Publish package to PyPI
     needs: build
-    runs-on: ubuntu-latest
-
-    environment:
-      name: pypi
-      url: https://pypi.org/p/based-utils
-
-    permissions:
-      contents: write  # to create release on github
-      id-token: write # Required for PyPI Trusted Publishing.
-
-    steps:
-      - name: Download package
-        uses: actions/download-artifact@v5
-        with:
-          name: python-package-distributions
-          path: dist/
-
-      - name: Publish package
-        uses: pypa/gh-action-pypi-publish@release/v1
-
-      - name: Create Release
-        uses: ncipollo/release-action@v1
-        with:
-          artifacts: "dist/*"
+    uses: ./.github/workflows/python-uv/publish.yml

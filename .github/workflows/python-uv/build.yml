@@ -1,0 +1,39 @@
+on: workflow_call
+
+run-name: Build uv project into distributable package
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10
+        with:
+          require-checksums: true
+          enable-cache: auto
+
+      - name: Build package
+        run: |
+          uv build
+
+      - name: Minimize uv cache
+        run: |
+          uv cache prune --ci
+
+      - name: Minimize uv cache
+        run: |
+          uv cache prune --ci
+
+      - name: Upload package
+        uses: actions/upload-artifact@v7
+        with:
+          name: python-package-distributions
+          path: dist/

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 old_version="$(uv version --short)"
-uv version "$@"
+uv version --bump "$@"
 new_version="$(uv version --short)"
 
 if [[ "$old_version" == "$new_version" ]]; then
