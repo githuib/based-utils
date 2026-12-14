@@ -2,8 +2,10 @@ name: Check code
 
 on:
   push:
+    branches:
+      - main
     paths:
-      - "src/**"
+      - "src/**.py"
       - "pyproject.toml"
       - "uv.lock"
 

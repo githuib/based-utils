@@ -1,9 +1,9 @@
 on: workflow_call
 
-run-name: Build uv project into distributable package
+run-name: Run code checks
 
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
 
     strategy:

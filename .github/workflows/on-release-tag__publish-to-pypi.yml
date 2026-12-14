@@ -9,18 +9,32 @@ on:
       - "v[0-9]+.[0-9]+.[0-9]+[ab][0-9]+"
 
 jobs:
-  check:
+  call-wf-check:
     name: Run code checks
     uses: ./.github/workflows/on-wf-call__python-uv__check.yml
 
-  build:
+  call-wf-build:
     name: Build project into distributable package
-    needs: check
+    needs: call-wf-check
     uses: ./.github/workflows/on-wf-call__python-uv__build.yml
 
   publish:
     name: Publish package to PyPI
+    runs-on: ubuntu-latest
     needs: build
     permissions:
       id-token: write
-    uses: ./.github/workflows/on-wf-call__python-uv__publish.yml
+    steps:
+      - name: Download package
+        uses: actions/download-artifact@v8
+        with:
+          name: python-package-distributions
+          path: dist/
+
+      - name: Publish package
+        uses: pypa/gh-action-pypi-publish@release/v1
+
+      - name: Create Release
+        uses: ncipollo/release-action@v1
+        with:
+          artifacts: "dist/*"
