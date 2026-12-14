@@ -3,7 +3,7 @@ on: workflow_call
 run-name: Build uv project into distributable package
 
 jobs:
-  build:
+  wf-call-build:
     runs-on: ubuntu-latest
 
     steps:

@@ -3,7 +3,7 @@ on: workflow_call
 run-name: Run code checks
 
 jobs:
-  check:
+  wf-call-check:
     runs-on: ubuntu-latest
 
     strategy:
