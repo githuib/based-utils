@@ -73,7 +73,7 @@ wheels = [
 
 [[package]]
 name = "based-utils"
-version = "1.2.10"
+version = "1.2.11"
 source = { editable = "." }
 
 [package.optional-dependencies]
