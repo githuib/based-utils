@@ -18,34 +18,16 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@v10.4.2
-        with:
-          version: latest-known
-          require-checksums: true
-          enable-cache: auto
-
       - name: Download package
         uses: actions/download-artifact@v8
         with:
           name: python-package-distributions
           path: dist/
 
-#      - name: Publish package
-#        uses: pypa/gh-action-pypi-publish@release/v1
-#
-#      - name: Create Release
-#        uses: ncipollo/release-action@v1
-#        with:
-#          artifacts: "dist/*"
-
-      - name: Generate PEP 740 attestations
-        uses: astral-sh/attest-action@v0.0.8
-
       - name: Publish package
-        run: |
-          uv publish
+        uses: pypa/gh-action-pypi-publish@release/v1
 
-      - name: Minimize uv cache
-        run: |
-          uv cache prune --ci
+      - name: Create Release
+        uses: ncipollo/release-action@v1
+        with:
+          artifacts: "dist/*"
