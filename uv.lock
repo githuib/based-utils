@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -73,7 +73,7 @@ wheels = [
 
 [[package]]
 name = "based-utils"
-version = "1.2.4"
+version = "1.2.5"
 source = { editable = "." }
 
 [package.optional-dependencies]
@@ -213,8 +213,8 @@ resolution-markers = [
     "python_full_version == '3.14.*'",
 ]
 dependencies = [
-    { name = "based-utils", marker = "python_full_version == '3.14.*'" },
-    { name = "hsluv", marker = "python_full_version == '3.14.*'" },
+    { name = "based-utils" },
+    { name = "hsluv" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/92/0a/fd4b4bfe943331f4b3e49e30a57d5fc63eb25af801e58fcae09b1cfe9cbd/kleur-2.0.12.tar.gz", hash = "sha256:f963cee6b139e5647ce131c9c9577ed1029701ae302c7fe51c06a0b98590d97d", size = 11184, upload-time = "2026-03-09T20:08:31.335Z" }
 wheels = [
@@ -229,8 +229,8 @@ resolution-markers = [
     "python_full_version >= '3.15'",
 ]
 dependencies = [
-    { name = "based-utils", marker = "python_full_version >= '3.15'" },
-    { name = "hsluv", marker = "python_full_version >= '3.15'" },
+    { name = "based-utils" },
+    { name = "hsluv" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/2a/fb/b75ae1f1921ed3ad00b9aa5f9971d3cbbb43f0cd7aa5cdbb78470e5cd975/kleur-2.1.0.tar.gz", hash = "sha256:81027a32100d481fa97d69042911e0de9bdde86cc1b0f014ff83e3f7304970d0", size = 11971, upload-time = "2026-12-13T19:36:12.334Z" }
 wheels = [
@@ -466,9 +466,9 @@ resolution-markers = [
     "python_full_version < '3.14'",
 ]
 dependencies = [
-    { name = "based-utils", marker = "python_full_version < '3.14'" },
-    { name = "chili", marker = "python_full_version < '3.14'" },
-    { name = "gaffe", marker = "python_full_version < '3.14'" },
+    { name = "based-utils" },
+    { name = "chili" },
+    { name = "gaffe" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/12/f2/df0ae14fe9e89ea7060097c3556758f293d4372e1579153bf2e40eab58b6/powerchord-0.2.12.tar.gz", hash = "sha256:ce5e17deac2f1def05713c1c182527f87735c8bb8ebd52c706a48d5d720c52c0", size = 6661, upload-time = "2025-11-12T20:37:53.731Z" }
 wheels = [
@@ -484,10 +484,10 @@ resolution-markers = [
     "python_full_version == '3.14.*'",
 ]
 dependencies = [
-    { name = "based-utils", marker = "python_full_version >= '3.14'" },
-    { name = "chili", marker = "python_full_version >= '3.14'" },
-    { name = "gaffe", marker = "python_full_version >= '3.14'" },
-    { name = "kleur", version = "2.0.12", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.14.*'" },
+    { name = "based-utils" },
+    { name = "chili" },
+    { name = "gaffe" },
+    { name = "kleur", version = "2.0.12", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.15'" },
     { name = "kleur", version = "2.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.15'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/fc/2c/e2cc58bb9845b7ce2a87afb89a62328d32a0b4c68b589159d13da49524a9/powerchord-0.5.0.tar.gz", hash = "sha256:f16ae7fd014fd48e0328560f5479e44b7594f8696f3b571d8e8e8abc93affa8e", size = 5838, upload-time = "2026-12-13T19:42:47.257Z" }
