@@ -28,7 +28,8 @@ jobs:
       url: https://pypi.org/p/based-utils
 
     permissions:
-      id-token: write # Required for PyPI Trusted Publishing.
+      contents: write  # To create release on GitHub.
+      id-token: write  # Required for PyPI Trusted Publishing.
 
     steps:
       - name: Download package

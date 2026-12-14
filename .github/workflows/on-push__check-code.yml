@@ -3,7 +3,7 @@ name: Check code
 on:
   push:
     branches:
-      - main
+      - master
     paths:
       - "src/**.py"
       - "pyproject.toml"
