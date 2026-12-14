@@ -1,6 +1,6 @@
 [project]
 name = "based-utils"
-version = "1.2.5"
+version = "1.2.6"
 description = "Add your description here"
 authors = [
   { name = "Huib Piguillet", email = "huib@proton.me" }
