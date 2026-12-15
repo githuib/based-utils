@@ -1,18 +1,16 @@
-name: Publish
+name: Publish package
 
-description:  Publish package to PyPI
+description:  Publish package in uv project to PyPI
 
 runs:
   using: composite
+
   steps:
     - name: Download package
       uses: actions/download-artifact@v8
       with:
         name: python-package-distributions
         path: "dist/"
-
-#    - name: Publish package
-#      uses: pypa/gh-action-pypi-publish@release/v1
 
     - name: Generate PEP 740 attestations
       uses: astral-sh/attest-action@v0.0.8

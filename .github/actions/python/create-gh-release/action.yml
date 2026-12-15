@@ -1,6 +1,6 @@
-name: Release
+name: Create GitHub release
 
-description: Create new release on GitHub for package built in dist/ dir
+description: Create new release on GitHub for new package version
 
 runs:
   using: composite

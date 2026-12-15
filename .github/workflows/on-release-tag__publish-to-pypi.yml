@@ -10,13 +10,19 @@ on:
 
 jobs:
   check:
-    name: Run code checks
-    uses: ./.github/workflows/on-wf-call__python-uv__check.yml
+    name: Run code checks action
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run build action
+        uses: githuib/based-utils/.github/actions/python/uv/run-code-checks@master
 
   build:
     name: Build project into distributable package
     needs: check
-    uses: ./.github/workflows/on-wf-call__python-uv__build.yml
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run build action
+        uses: githuib/based-utils/.github/actions/python/uv/build-package@master
 
   publish:
     name: Publish package to PyPI
@@ -24,29 +30,18 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/based-utils
     permissions:
-      id-token: write  # Required for PyPI Trusted Publishing.
+      id-token: write  # PyPI Trusted Publishing
     steps:
       - name: Run publish action
-        uses: githuib/based-utils/.github/actions/python/publish-pkg@master
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-#      - name: Download package
-#        uses: actions/download-artifact@v8
-#        with:
-#          name: python-package-distributions
-#          path: dist/
-#
-#      - name: Publish package
-#        uses: pypa/gh-action-pypi-publish@release/v1
+        uses: githuib/based-utils/.github/actions/python/uv/publish-package@master
 
   release:
     name: Create new release on GitHub
     needs: publish
     runs-on: ubuntu-latest
     permissions:
-      contents: write  # To create release on GitHub.
+      contents: write  # Creating releases on GitHub
     steps:
-      - name: Run publish action
+      - name: Run release action
         uses: githuib/based-utils/.github/actions/python/create-gh-release@master

@@ -1,0 +1,26 @@
+name: Run QA checks
+
+description: Run QA checks in uv project
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@v10.4.2
+      with:
+        version: latest-known
+        require-checksums: true
+        enable-cache: auto
+
+    - name: Run QA checks & minimize uv cache
+      shell: bash
+      env:
+        PYNPUT_BACKEND: dummy
+      run: |
+        uv sync --locked --all-extras --dev
+        uv run powerchord
+        uv cache prune --ci
