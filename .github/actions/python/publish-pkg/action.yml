@@ -11,5 +11,21 @@ runs:
         name: python-package-distributions
         path: "dist/"
 
-    - name: Publish package
-      uses: pypa/gh-action-pypi-publish@release/v1
+#    - name: Publish package
+#      uses: pypa/gh-action-pypi-publish@release/v1
+
+    - name: Generate PEP 740 attestations
+      uses: astral-sh/attest-action@v0.0.8
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@v10.4.2
+      with:
+        version: latest-known
+        require-checksums: true
+        enable-cache: auto
+
+    - name: Publish package & minimize uv cache
+      shell: bash
+      run: |
+        uv publish
+        uv cache prune --ci
