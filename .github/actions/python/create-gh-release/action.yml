@@ -1,0 +1,17 @@
+name: Release
+
+description: Create new release on GitHub for package built in dist/ dir
+
+runs:
+  using: composite
+  steps:
+    - name: Download package
+      uses: actions/download-artifact@v8
+      with:
+        name: python-package-distributions
+        path: "dist/"
+
+    - name: Create Release
+      uses: ncipollo/release-action@v1
+      with:
+        artifacts: "dist/*"

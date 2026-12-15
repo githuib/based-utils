@@ -1,0 +1,15 @@
+name: Publish
+
+description:  Publish package to PyPI
+
+runs:
+  using: composite
+  steps:
+    - name: Download package
+      uses: actions/download-artifact@v8
+      with:
+        name: python-package-distributions
+        path: "dist/"
+
+    - name: Publish package
+      uses: pypa/gh-action-pypi-publish@release/v1
