@@ -7,8 +7,32 @@ FULL_CIRCLE = pi * 2
 type _Bounds = tuple[float, float]
 
 
-def trim(n: float, lower: float = 0, upper: float = 1) -> float:
-    return min(max(lower, n), upper)
+def trim(n: float, /, bound_1: float = 1, bound_2: float = 0) -> float:
+    """
+    Make a number fall between a certain range.
+
+    >>> trim(0.707)
+    0.707
+    >>> trim(0.707, 0.618)
+    0.618
+    >>> trim(0.707, 1.618)
+    0.707
+    >>> trim(0.618, 0.707, 1.618)
+    0.707
+    >>> trim(0.618, 1.618, 0.707)
+    0.707
+    >>> trim(0.707, 0.618, 1.618)
+    0.707
+    >>> trim(0.707, 1.618, 0.618)
+    0.707
+    >>> trim(1.618, 0.707, 0.618)
+    0.707
+    >>> trim(1.618, 0.618, 0.707)
+    0.707
+    """
+    if bound_1 < bound_2:
+        bound_1, bound_2 = bound_2, bound_1
+    return max(min(bound_1, n), bound_2)
 
 
 def trim_cyclic(n: float, period: float = 1) -> float:
