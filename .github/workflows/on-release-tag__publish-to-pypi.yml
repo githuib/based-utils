@@ -29,7 +29,7 @@ jobs:
       id-token: write  # Required for PyPI Trusted Publishing.
     steps:
       - name: Run publish action
-        uses: githuib/shared/.github/actions/python/publish-pkg@master
+        uses: githuib/based-utils/.github/actions/python/publish-pkg@master
 #      - name: Download package
 #        uses: actions/download-artifact@v8
 #        with:
@@ -47,4 +47,4 @@ jobs:
       contents: write  # To create release on GitHub.
     steps:
       - name: Run publish action
-        uses: githuib/shared/.github/actions/python/create-gh-release@master
+        uses: githuib/based-utils/.github/actions/python/create-gh-release@master
