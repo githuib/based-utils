@@ -1,4 +1,4 @@
-name: Publish package to PyPI
+name: Release new package version
 
 on:
   push:
@@ -30,6 +30,8 @@ jobs:
     steps:
       - name: Run publish action
         uses: githuib/based-utils/.github/actions/python/publish-pkg@master
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 #      - name: Download package
 #        uses: actions/download-artifact@v8
 #        with:
