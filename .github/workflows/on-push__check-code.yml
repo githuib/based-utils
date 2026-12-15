@@ -1,0 +1,22 @@
+name: Check code
+
+on:
+  push:
+#    branches:
+#      - "master"
+    tags-ignore:
+      # Checks already done on release of new version tags, e.g. v0.1.0
+      - "v[0-9]+.[0-9]+.[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+rc[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+[ab][0-9]+"
+    paths:
+      - "src/**.py"
+      - "pyproject.toml"
+      - "uv.lock"
+
+jobs:
+  check:
+    name: Run code checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: githuib/actions/python/uv/run-code-checks@master

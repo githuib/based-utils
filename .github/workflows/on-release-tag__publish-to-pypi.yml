@@ -13,14 +13,14 @@ jobs:
     name: Run code checks
     runs-on: ubuntu-latest
     steps:
-      - uses: githuib/actions/.github/actions/python/uv/run-code-checks@master
+      - uses: githuib/actions/python/uv/run-code-checks@master
 
   build:
     name: Build package
     needs: check
     runs-on: ubuntu-latest
     steps:
-      - uses: githuib/actions/.github/actions/python/uv/build-package@master
+      - uses: githuib/actions/python/uv/build-package@master
 
   publish:
     name: Publish package to PyPI
@@ -31,7 +31,7 @@ jobs:
     permissions:
       id-token: write  # PyPI Trusted Publishing
     steps:
-      - uses: githuib/actions/.github/actions/python/uv/publish-package@master
+      - uses: githuib/actions/python/uv/publish-package@master
 
   release:
     name: Create GitHub release
@@ -40,4 +40,4 @@ jobs:
     permissions:
       contents: write  # Creating releases on GitHub
     steps:
-      - uses: githuib/actions/.github/actions/python/create-gh-release@master
+      - uses: githuib/actions/python/create-gh-release@master
