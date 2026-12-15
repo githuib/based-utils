@@ -10,8 +10,13 @@ on:
 
 jobs:
   call-workflow:
-    name: Release
+    name: Release ${{ github.ref_name }}
+    permissions:
+      id-token: write  # PyPI Trusted Publishing
+      contents: write  # Creating releases on GitHub
     uses: githuib/based-utils/.github/workflows/wf__new-release.yml@master
+
+
 #  check:
 #    name: Run code checks action
 #    runs-on: ubuntu-latest
