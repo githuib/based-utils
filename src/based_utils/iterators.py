@@ -85,7 +85,7 @@ def split_when_changed[T](
 
 def split_items[T](items: Iterable[T], *, delimiter: T = None) -> Iterator[list[T]]:
     """
-    Split any iterable (not just string).
+    Split any iterable (rather than just strings).
 
     >>> list(split_items([]))
     [[]]
