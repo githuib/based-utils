@@ -1,23 +1,15 @@
-name: Release new package version
-
-on:
-  push:
-    tags:
-      # Publish on version tags, e.g. v0.1.0
-      - "v[0-9]+.[0-9]+.[0-9]+"
-      - "v[0-9]+.[0-9]+.[0-9]+rc[0-9]+"
-      - "v[0-9]+.[0-9]+.[0-9]+[ab][0-9]+"
+on: workflow_call
 
 jobs:
   check:
-    name: Run code checks action
+    name: Run code checks
     runs-on: ubuntu-latest
     steps:
       - name: Run build action
         uses: githuib/based-utils/.github/actions/python/uv/run-code-checks@master
 
   build:
-    name: Build project into distributable package
+    name: Build package
     needs: check
     runs-on: ubuntu-latest
     steps:
@@ -37,7 +29,7 @@ jobs:
         uses: githuib/based-utils/.github/actions/python/uv/publish-package@master
 
   release:
-    name: Create new release on GitHub
+    name: Create GitHub release
     needs: publish
     runs-on: ubuntu-latest
     permissions:

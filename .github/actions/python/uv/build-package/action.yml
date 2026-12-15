@@ -14,13 +14,11 @@ runs:
       with:
         version: latest-known
         require-checksums: true
-        enable-cache: auto
 
-    - name: Build package & minimize uv cache
+    - name: Build package
       shell: bash
       run: |
         uv build
-        uv cache prune --ci
 
     - name: Upload package
       uses: actions/upload-artifact@v7

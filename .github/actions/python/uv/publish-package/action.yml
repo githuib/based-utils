@@ -20,10 +20,8 @@ runs:
       with:
         version: latest-known
         require-checksums: true
-        enable-cache: auto
 
-    - name: Publish package & minimize uv cache
+    - name: Publish package
       shell: bash
       run: |
         uv publish
-        uv cache prune --ci
