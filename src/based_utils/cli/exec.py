@@ -14,7 +14,7 @@ class FatalError(SystemExit):
 
 
 def killed_by_errors[**P, T](
-    *errors: type[Exception], logger: Logger = None, unknown_message: str = None
+    *errors: type[Exception], logger: Logger | None = None, unknown_message: str = ""
 ) -> Callable[[Callable[P, T]], Callable[P, T]]:
     def decorator(func: Callable[P, T]) -> Callable[P, T]:
         @wraps(func)

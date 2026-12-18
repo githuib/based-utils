@@ -4,18 +4,21 @@ from abc import ABC, abstractmethod
 from argparse import ArgumentParser
 from typing import TYPE_CHECKING, ClassVar
 
-from .io import write_lines
+from based_utils.cli.io import write_lines
+from based_utils.data import yes
 
 if TYPE_CHECKING:
     from argparse import Namespace
     from collections.abc import Callable, Iterator
 
+    from based_utils.iterators import Predicate
 
-def check_integer(v: str, *, conditions: Callable[[int], bool] = None) -> int:
+
+def check_integer(v: str, *, conditions: Predicate[int] = yes) -> int:
     value = int(v)
-    if conditions and not conditions(value):
-        raise ValueError(value)
-    return value
+    if conditions(value):
+        return value
+    raise ValueError(value)
 
 
 def check_integer_in_range(low: int | None, high: int | None) -> Callable[[str], int]:
@@ -55,9 +58,9 @@ class ArgsParser(ABC):
         parser.set_defaults(func=self._run_command)
 
     @abstractmethod
-    def _runner_cls(self, args: Namespace) -> type[CommandRunner]: ...
+    def _runner_cls(self, /, args: Namespace) -> type[CommandRunner]: ...
 
-    def _run_command(self, args: Namespace) -> None:
+    def _run_command(self, /, args: Namespace) -> None:
         write_lines(self._runner_cls(args)(args).run())
 
 

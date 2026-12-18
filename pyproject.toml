@@ -60,7 +60,6 @@ lint = "ruff check"
 
 [tool.mypy]
 files = ["src"] #, "tests"]
-implicit_optional = true
 warn_redundant_casts = true
 warn_unused_ignores = true
 
@@ -81,6 +80,8 @@ skip-magic-trailing-comma = true
 # Allow fix for all enabled rules (when `--fix`) is provided.
 fixable = ["ALL"]
 unfixable = []
+# Enable `from __future__ import annotations` imports
+future-annotations = true
 
 # Default value: ["E4", "E7", "E9", "F"]
 select = ["ALL"]

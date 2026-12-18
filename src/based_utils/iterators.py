@@ -11,6 +11,7 @@ if TYPE_CHECKING:
 
 
 type Predicate[T] = Callable[[T], bool]
+type Transform[T] = Callable[[T], T]
 
 
 def filter_non_empty[T](items: Iterable[T]) -> Iterator[T]:
@@ -27,21 +28,28 @@ def tripletwise_circular[T](it: Iterable[T]) -> Iterator[tuple[T, T, T]]:
     return zip(a, chain(b, (next(b),)), chain(c, (next(c), next(c))), strict=True)
 
 
+def repeated[T](value: T, times: int | None = None) -> Iterator[T]:
+    yield from repeat(value) if times is None else repeat(value, times)
+
+
 def repeat_transform[T](
-    value: T,
-    *,
-    transform: Callable[[T], T],
-    times: int = None,
-    while_condition: Predicate[T] = None,
+    v: T, *, transform: Transform[T], times: int | None = None
 ) -> Iterator[T]:
-    if while_condition:
-        yield from takewhile(
-            while_condition, repeat_transform(value, transform=transform, times=times)
-        )
-    else:
-        for _ in repeat(None) if times is None else repeat(None, times):
-            value = transform(value)
-            yield value
+    for _ in repeated(None, times):
+        v = transform(v)
+        yield v
+
+
+def repeat_transform_while[T](
+    v: T,
+    *,
+    transform: Transform[T],
+    times: int | None = None,
+    while_condition: Predicate[T],
+) -> Iterator[T]:
+    yield from takewhile(
+        while_condition, repeat_transform(v, transform=transform, times=times)
+    )
 
 
 def first_when[T](it: Iterable[T], predicate: Predicate[T]) -> tuple[int, T]:
@@ -68,22 +76,30 @@ def polarized[T](
     return left, right
 
 
-def equalized[T](
-    items: Iterable[Sequence[T]], default_value: T, max_length: int = None
+def capped[T](
+    items: Iterable[Sequence[T]], *, default_value: T, max_length: int
 ) -> Iterator[list[T]]:
-    if max_length is None:
-        max_length = max(len(item) for item in items)
     for item in items:
         yield [*item, *([default_value] * max(0, max_length - len(item)))]
 
 
+def equalized[T](
+    items: Iterable[Sequence[T]], *, default_value: T
+) -> Iterator[list[T]]:
+    yield from capped(
+        items, default_value=default_value, max_length=max(len(item) for item in items)
+    )
+
+
 def split_when_changed[T](
-    items: Iterable[T], predicate: Predicate[T]
+    items: Iterable[T], *, predicate: Predicate[T]
 ) -> Iterator[list[T]]:
     return split_when(items, lambda x, y: not predicate(x) and predicate(y))
 
 
-def split_items[T](items: Iterable[T], *, delimiter: T = None) -> Iterator[list[T]]:
+def split_items[T](
+    items: Iterable[T], *, delimiter: T | None = None
+) -> Iterator[list[T]]:
     """
     Split any iterable (rather than just strings).
 
@@ -133,10 +149,15 @@ def rotated_ccw[T](rows: Iterable[Iterable[T]]) -> Iterator[tuple[T, ...]]:
 # strings
 
 
-def equalized_lines(
-    lines: Iterable[str], *, fill_char: str = " ", max_length: int = None
+def capped_lines(
+    lines: Iterable[str], *, fill_char: str = " ", max_length: int
 ) -> Iterator[str]:
-    for line in equalized(lines, fill_char, max_length=max_length):
+    for line in capped(lines, default_value=fill_char, max_length=max_length):
+        yield "".join(line)
+
+
+def equalized_lines(lines: Iterable[str], *, fill_char: str = " ") -> Iterator[str]:
+    for line in equalized(lines, default_value=fill_char):
         yield "".join(line)
 
 

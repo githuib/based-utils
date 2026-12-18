@@ -11,6 +11,14 @@ def ignore[T](v: T) -> T:
     return v
 
 
+def mirror[T](v: T) -> T:
+    return v
+
+
+def yes[T](_v: T) -> bool:
+    return True
+
+
 @overload
 def try_convert[T, R](cls: Callable[[T], R], val: T, *, default: R) -> R: ...
 
@@ -21,7 +29,9 @@ def try_convert[T, R](
 ) -> R | None: ...
 
 
-def try_convert[T, R](cls: Callable[[T], R], val: T, *, default: R = None) -> R | None:
+def try_convert[T, R](
+    cls: Callable[[T], R], val: T, *, default: R | None = None
+) -> R | None:
     try:
         return cls(val)
     except ValueError:
@@ -119,15 +129,15 @@ def resample(
     crop_size: IntVec2,
     *,
     origin: IntVec2 = (0, 0),
-    keep_x: Iterable[int] = None,
-    keep_y: Iterable[int] = None,
+    keep_x: Iterable[int] | None = None,
+    keep_y: Iterable[int] | None = None,
 ) -> Iterator[list[IntVec2]]:
     (w, h), (w_max, h_max) = size, crop_size
     c_size = min(w, w_max), min(h, h_max)
     xs, ys = [_resample(s, c, o) for s, c, o in zip(size, c_size, origin, strict=True)]
-    for cs, keep in zip((xs, ys), (keep_x, keep_y), strict=True):
+    for cs, keep in zip((xs, ys), (keep_x or [], keep_y or []), strict=True):
         first, *rest, last = cs
-        for k in reversed(list(keep or [])):
+        for k in reversed(list(keep)):
             if k in (first, last):
                 continue
             _, idx = min((abs(c - k), i) for i, c in enumerate(rest, 1))

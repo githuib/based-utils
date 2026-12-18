@@ -52,7 +52,7 @@ class LogMeister:
         return stdout_handler, stderr_handler
 
     def _setup_logger(
-        self, *handlers: logging.Handler, level: LogLevel, name: str = None
+        self, *handlers: logging.Handler, level: LogLevel, name: str = ""
     ) -> None:
         logger = self.get_logger(name)
         logger.setLevel(level)
@@ -92,7 +92,7 @@ class LogMeister:
         finally:
             queue_listener.stop()
 
-    def get_logger(self, name: str = None) -> logging.Logger:
+    def get_logger(self, name: str = "") -> logging.Logger:
         full_name = self._main_name
         if name:
             full_name += f".{name}"

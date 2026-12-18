@@ -9,7 +9,7 @@ from os import get_terminal_size
 from typing import TYPE_CHECKING, Self, SupportsIndex
 from unicodedata import east_asian_width
 
-from based_utils.data import filled_empty, resample
+from based_utils.data import filled_empty, mirror, resample
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator, Sequence
@@ -117,13 +117,13 @@ class _TerminalStr(UserString):
 class Table:
     def __init__(
         self,
-        min_columns_widths: Iterable[int] = None,
-        column_splits: Sequence[int] = None,
-        style_table: Callable[[str], str] = None,
+        min_columns_widths: Iterable[int] | None = None,
+        column_splits: Iterable[int] | None = None,
+        style_table: Callable[[str], str] = mirror,
     ) -> None:
         self._min_columns_widths = min_columns_widths or []
         self._column_splits = column_splits or []
-        self._style_table_cb = style_table
+        self._style_table = style_table
 
     def __call__(self, *table_rows: Iterable[object]) -> Iterator[str]:
         first, *rest = [tr for tr in table_rows if tr]
@@ -132,11 +132,6 @@ class Table:
         rows = list(filled_empty(tr_strings, _TerminalStr("")))
         for r, row in enumerate(rows):
             yield "".join(self._row(row, r, len(rows) - 1, self._column_widths(rows)))
-
-    def _style_table(self, table_element: str) -> str:
-        if self._style_table_cb:
-            return self._style_table_cb(table_element)
-        return table_element
 
     def _column_widths(self, rows: Iterable[Iterable[_TerminalStr]]) -> Iterator[int]:
         max_cw = [max(len(s) for s in col) for col in zip(*rows, strict=True)]

@@ -133,7 +133,7 @@ class State[C, V: Hashable](Hashable, ABC):
     previous: Self | None
 
     def __init__(
-        self, variables: V, *, previous_state: Self = None, cost: int = 0
+        self, variables: V, *, previous_state: Self | None = None, cost: int = 0
     ) -> None:
         self.v = variables
         self.previous = previous_state

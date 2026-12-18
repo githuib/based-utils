@@ -73,10 +73,15 @@ class WithAttrModifiers(ABC):
             object.__setattr__(self, name, convert(getattr(self, name)))
 
 
-def get_class_vars[T](cls: type, *, value_type: type[T] = None) -> dict[str, T]:
+def get_class_vars(cls: type) -> dict[str, object]:
+    return {
+        name: value for name, value in cls.__dict__.items() if not name.startswith("_")
+    }
+
+
+def get_class_vars_of_type[T](cls: type, *, value_type: type[T]) -> dict[str, T]:
     return {
         name: value
-        for name, value in cls.__dict__.items()
-        if not name.startswith("_")
-        and (not value_type or isinstance(value, value_type))
+        for name, value in get_class_vars(cls).items()
+        if isinstance(value, value_type)
     }
